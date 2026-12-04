@@ -1,0 +1,15 @@
+name = "SidewaysIntegral"
+version = "0.1.0"
+defaultTargets = ["SidewaysIntegral"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "SidewaysIntegral"
+allowNonModules = true

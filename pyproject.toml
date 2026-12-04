@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "SidewaysIntegral"
+version = "0.1.0"
+description = "The upper y-bound of a sideways area equal to a definite integral."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Zushah" }]
+requires-python = ">=3.10"
+dependencies = ["matplotlib>=3.8", "numpy>=1.26", "sympy>=1.12"]
+
+[project.urls]
+Repository = "https://github.com/Zushah/SidewaysIntegral"
+
+[tool.hatch.build]
+dev-mode-dirs = ["python"]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["python/sideways.py"]
+sources = ["python"]
+

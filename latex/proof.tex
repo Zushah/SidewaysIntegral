@@ -5,7 +5,6 @@
 
 \newtheorem*{theorem}{Theorem}
 \theoremstyle{definition}
-\newtheorem*{background}{Background}
 \newtheorem*{setup}{Setup}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
@@ -16,34 +15,23 @@
 
 \title{The upper $y$-bound of a sideways area equal to a definite integral}
 \author{\url{https://github.com/Zushah/SidewaysIntegral}}
-\date{Written May 10, 2024}
+\date{Written May 10, 2024\\[2pt]Revised December 4, 2026}
 
 \begin{document}
 \maketitle
 
-\begin{background}
-The definite integral $\int_a^b f(x) \,dx$ is the area between the curve $y = f(x)$ and the $x$-axis for $a \le x \le b$, where area below the $x$-axis counts as negative. We can also look at it sideways. If $f$ has an inverse, then the same curve is $x = f^{-1}(y)$, and $\int_c^d f^{-1}(y) \,dy$ is the area between the curve and the $y$-axis for $c \le y \le d$.
-
-Now suppose that we know the regular area from $x = a$ to $x = b$, and we start measuring a sideways area at the height $c = f(a)$, where the curve begins. How high does the upper $y$-bound $d$ have to be for the two areas to be equal?
-
-It is tempting to guess that $d = f(b)$, where the curve ends, but this is usually wrong. For $f(x) = x^2$ on $[0,1]$, the regular area is $\frac13$. The inverse is $f^{-1}(y) = \sqrt{y}$, and the sideways area is $\int_0^d \sqrt{y} \,dy = \frac23 d^{3/2}$. Setting this equal to $\frac13$ gives $d = (1/2)^{2/3} \approx 0.630$, while $f(1) = 1$. That example was easy because $x^2$ has a simple inverse, but a function like $x^5 + x$ does not. The theorem below finds $d$ without ever needing to integrate $f^{-1}$.
-\end{background}
-
 \begin{setup}
-Let $D \subseteq [0,\infty)$ be an interval and let $f \colon D \to \R$ be continuously differentiable (meaning that $f'$ exists and is continuous) and strictly increasing (meaning that $f(x) < f(y)$ whenever $x < y$). Then $f$ passes the horizontal line test, so it has an inverse $f^{-1} \colon f(D) \to D$, and this inverse is continuous because $f$ is continuous and strictly increasing on an interval. We only allow $x \ge 0$ so that the curve is never to the left of the $y$-axis. Let $F$ be an antiderivative of $f$, so $F' = f$, and define
+Let $D \subseteq [0,\infty)$ be an interval and let $f \colon D \to \R$ be continuously differentiable and strictly increasing. Then $f$ has a continuous inverse $f^{-1} \colon f(D) \to D$. Let $F$ be an antiderivative of $f$, and define
 \[
     H(x) = x\,f(x) - F(x),\qquad
     x \in D .
 \]
-To picture this, suppose that the curve starts at the origin and $F(0) = 0$. Then $x\,f(x)$ is the area of the rectangle with opposite corners $(0,0)$ and $(x,f(x))$, and $F(x)$ is the part of it under the curve. Subtracting leaves the part between the curve and the $y$-axis, so $H(x)$ is the sideways area up to the height $f(x)$.
-
 Given $a \le b$ in $D$, fix $c = f(a)$. We look for $d$ such that the area between the curve and the $y$-axis for $c \le y \le d$ equals the area between the curve and the $x$-axis for $a \le x \le b$, i.e.
 \begin{equation}\label{eq:areas}
     \int_c^d f^{-1}(y) \,dy = \int_a^b f(x) \,dx .
 \end{equation}
 \end{setup}
 
-\pagebreak
 \begin{theorem}
 Let $f$, $F$ and $H$ be as in the setup, let $a \le b$ in $D$, and let $c = f(a)$.
 \begin{enumerate}
@@ -59,43 +47,29 @@ So there is at most one such $d$, and when \eqref{eq:q} has a solution,
 \end{enumerate}
 \end{theorem}
 
-\noindent
-Here $q$ is the $x$-value where the curve reaches the height $d$. Part (i) says how to find $d$: solve \eqref{eq:q} for $q$, and then plug $q$ into $f$. Part (ii) says when this is possible: there has to be enough sideways area available to match the regular area. Any antiderivative $F$ works, because replacing $F$ by $F + C$ just subtracts $C$ from both sides of \eqref{eq:q}.
-
 \begin{proof}
 The idea is to write the area against the $y$-axis in terms of $H$. Step 1 does this, and Step 2 shows that $H$ is strictly increasing, so that an equation for $H(q)$ has at most one solution. Steps 3 and 4 then prove parts (i) and (ii).
-
-\step{$\int_{f(p)}^{f(q)} f^{-1}(y) \,dy = H(q) - H(p)$ for all $p,q \in D$} We first find the derivative of $H$. By the product rule, the derivative of $x\,f(x)$ is $f(x) + x\,f'(x)$, and $F'(x) = f(x)$, so
+\step{$\int_{f(p)}^{f(q)} f^{-1}(y) \,dy = H(q) - H(p)$ for all $p,q \in D$} By the product rule,
 \[
-    H'(x) = f(x) + x\,f'(x) - F'(x) = f(x) + x\,f'(x) - f(x) = x\,f'(x).
+    H'(x) = f(x) + x\,f'(x) - F'(x) = x\,f'(x).
 \]
-Now we substitute $y = f(x)$ in the sideways integral, so that $dy = f'(x)\,dx$. The inverse undoes $f$, so $f^{-1}(y) = f^{-1}(f(x)) = x$. For the bounds, $y = f(p)$ when $x = p$, and $y = f(q)$ when $x = q$. Therefore
+Substituting $y = f(x)$, $dy = f'(x)\,dx$, and then using the fundamental theorem of calculus,
 \[
-    \int_{f(p)}^{f(q)} f^{-1}(y) \,dy = \int_p^q x\,f'(x) \,dx = \int_p^q H'(x) \,dx = H(q) - H(p),
+    \int_{f(p)}^{f(q)} f^{-1}(y) \,dy = \int_p^q x\,f'(x) \,dx = \int_p^q H'(x) \,dx = H(q) - H(p).
 \]
-where the last equality is the fundamental theorem of calculus. The substitution makes $f^{-1}$ disappear, which is why we never need a formula for it.
 
-\step{$H$ is strictly increasing} Since $x \ge 0$ and $f$ is increasing, $H'(x) = x\,f'(x) \ge 0$. This only shows that $H$ never decreases, because $f'(x)$ can be zero at some points even when $f$ is strictly increasing, as with $(x-1)^3$ at $x = 1$. To show that $H$ is \emph{strictly} increasing, we compare two values of it directly.
+\step{$H$ is strictly increasing} Let $x < y$ in $D$. By the mean value theorem, $F(y) - F(x) = f(\xi)(y - x)$ for some $\xi \in (x,y)$, and $f(\xi) < f(y)$. Since $x \ge 0$ and $f(y) > f(x)$,
+\[
+    H(y) - H(x) = y\,f(y) - x\,f(x) - f(\xi)(y - x) > y\,f(y) - x\,f(x) - f(y)(y - x) = x\bigl(f(y) - f(x)\bigr) \ge 0 .
+\]
 
-Let $x < y$ in $D$. By the mean value theorem applied to $F$, whose derivative is $f$, there is some $\xi$ strictly between $x$ and $y$ with $F(y) - F(x) = f(\xi)(y - x)$. Since $\xi < y$ and $f$ is strictly increasing, $f(\xi) < f(y)$. Multiplying by the positive number $y - x$ gives $F(y) - F(x) < f(y)(y - x)$. In terms of area, the curve from $x$ to $y$ stays below a rectangle of height $f(y)$. Using the rectangle instead subtracts too much from $H(y) - H(x)$, so
-\begin{align*}
-    H(y) - H(x) &= y\,f(y) - x\,f(x) - \bigl(F(y) - F(x)\bigr) \\
-    &> y\,f(y) - x\,f(x) - f(y)(y - x) \\
-    &= x\bigl(f(y) - f(x)\bigr) \ge 0 .
-\end{align*}
-The last inequality holds because $x \ge 0$ and $f(y) > f(x)$. So $H(y) > H(x)$. In particular, $H$ never takes the same value twice, so it has an inverse $H^{-1}$ on its range.
+\step{Part (i)} Take $p = a$ in Step 1. With $c = f(a)$ and $d = f(q)$, equation \eqref{eq:areas} says $H(q) - H(a) = F(b) - F(a)$, which is \eqref{eq:q}. By Step 2, at most one $q \in D$ satisfies \eqref{eq:q}, and every candidate $d \in f(D)$ has the form $f(q)$, so at most one $d$ satisfies \eqref{eq:areas}.
 
-\step{Part (i)} Step 2 proved the first sentence of part (i). For the rest, let $d = f(q)$ and take $p = a$ in Step 1. Since $c = f(a)$, the left side of \eqref{eq:areas} is $H(q) - H(a)$. By the fundamental theorem of calculus, the right side of \eqref{eq:areas} is $\int_a^b f(x) \,dx = F(b) - F(a)$. So \eqref{eq:areas} says exactly that $H(q) - H(a) = F(b) - F(a)$, and adding $H(a)$ to both sides gives \eqref{eq:q}. We can also go backwards by subtracting $H(a)$, which proves the ``if and only if.''
-
-By Step 2, $H$ never takes the same value twice, so at most one $q \in D$ satisfies \eqref{eq:q}. Also, $d$ has to be in $f(D)$ for $f^{-1}$ to be defined up to $y = d$, so every candidate for $d$ has the form $f(q)$ for some $q \in D$. Therefore at most one $d$ satisfies \eqref{eq:areas}. When \eqref{eq:q} has a solution, applying $H^{-1}$ to both sides gives $q = H^{-1}(H(a) + F(b) - F(a))$, and then $d = f(q)$ is the boxed formula.
-
-\step{Part (ii)} First, suppose that $d$ exists. Then $d = f(q)$ for some $q \in D$ that satisfies \eqref{eq:q}, so we can take $r = q$, and the two sides of the inequality are equal.
-
-Conversely, suppose that $H(r) \ge H(a) + F(b) - F(a)$ for some $r \in D$. Since $F(b) - F(a) = \int_a^b f(x) \,dx \ge 0$, adding it to $H(a)$ does not make $H(a)$ smaller, so
+\step{Part (ii)} If $d = f(q)$ exists, take $r = q$. Conversely, suppose that $H(r) \ge H(a) + F(b) - F(a)$ for some $r \in D$. Since $F(b) - F(a) = \int_a^b f(x) \,dx \ge 0$,
 \[
     H(a) \le H(a) + F(b) - F(a) \le H(r).
 \]
-The number we want $H$ to equal is between two values that $H$ actually takes. Since $H$ is differentiable, it is continuous on $D$, so by the intermediate value theorem it takes every value in between. So some $q$ between $a$ and $r$ satisfies \eqref{eq:q}, and $d = f(q)$ works by part (i).
+$H$ is continuous on $D$, so by the intermediate value theorem some $q$ between $a$ and $r$ satisfies \eqref{eq:q}. Then $d = f(q)$ works by part (i).
 \end{proof}
 
 \begin{remark}
@@ -103,17 +77,15 @@ In general $d \ne f(b)$. Step 1 with $p = a$ and $q = b$ gives
 \[
     \int_{f(a)}^{f(b)} f^{-1}(y) \,dy = b\,f(b) - a\,f(a) - \int_a^b f(x) \,dx ,
 \]
-which equals $\int_a^b f(x) \,dx$ only when $b\,f(b) - a\,f(a) = 2 \int_a^b f(x) \,dx$. This happens for $f(x) = x$ on $[0,b]$, because the diagonal of a square cuts it in half. The point $q$ can even lie beyond $b$. For $f(x) = \sqrt{x}$ on $D = (0,\infty)$ with $a = 1$ and $b = 4$, we get $H(x) = \frac13 x^{3/2}$, and \eqref{eq:q} gives $q = 15^{2/3} \approx 6.08$.
+which equals $\int_a^b f(x) \,dx$ only when $b\,f(b) - a\,f(a) = 2 \int_a^b f(x) \,dx$. The point $q$ can even lie beyond $b$.
 \end{remark}
 
 \begin{remark}
-For $f(x) = x^2$ on $[1,2]$ we may take $F(x) = x^3/3$, so $H(x) = x \cdot x^2 - \frac13 x^3 = \frac23 x^3$. The regular area is $F(2) - F(1) = \frac83 - \frac13 = \frac73$, and \eqref{eq:q} reads $\frac23 q^3 = \frac23 + \frac73 = 3$. Hence $q = (9/2)^{1/3}$ and $d = q^2 = (9/2)^{2/3} \approx 2.726$, while $f(b) = 4$. To check this, the sideways area is $\int_1^d \sqrt{y} \,dy = \frac23\bigl(d^{3/2} - 1\bigr) = \frac23\bigl(\frac92 - 1\bigr) = \frac73$, which is the regular area.
-
-More generally, let $f(x) = x^k$ on $[0,b]$ with $k \geq 1$. Then $F(x) = \frac{1}{k+1} x^{k+1}$ and $H(x) = \frac{k}{k+1} x^{k+1}$, so equation \eqref{eq:q} reads $\frac{k}{k+1} q^{k+1} = \frac{1}{k+1} b^{k+1}$. Solving for $q$ gives $q = b\,k^{-1/(k+1)}$, so $d = q^k = b^k\,k^{-k/(k+1)}$. For $k = 2$ and $b = 1$, this is the $d = (1/2)^{2/3}$ from the beginning.
+For $f(x) = x^2$ on $[1,2]$ we may take $F(x) = x^3/3$, so $H(x) = \frac23 x^3$ and \eqref{eq:q} reads $\frac23 q^3 = \frac23 + \frac73$. Hence $q = (9/2)^{1/3}$ and $d = (9/2)^{2/3} \approx 2.726$, while $f(b) = 4$. For $f(x) = x^k$ on $[0,b]$ with $k \geq 1$, equation \eqref{eq:q} reads $\frac{k}{k+1} q^{k+1} = \frac{1}{k+1} b^{k+1}$, so $d = q^k = b^k\,k^{-k/(k+1)}$.
 \end{remark}
 
 \begin{remark}
-Sometimes there is no $d$ at all. Let $f(x) = 1 - (1 + x)^{-2}$ on $D = [0,\infty)$, with $a = 0$. Here $F(x) = x + (1 + x)^{-1}$, and simplifying gives $H(x) - H(0) = \bigl(\tfrac{x}{1+x}\bigr)^2 < 1$. By Step 1, this is the sideways area up to the height $f(x)$, so less than one unit of area is available against the $y$-axis no matter how far along the curve we go. But $\int_0^2 f(x) \,dx = F(2) - F(0) = \frac73 - 1 = \frac43$, so for $b = 2$ there is no $d$.
+Let $f(x) = 1 - (1 + x)^{-2}$ on $D = [0,\infty)$, with $a = 0$. Here $F(x) = x + (1 + x)^{-1}$, and $H(x) - H(0) = \bigl(\tfrac{x}{1+x}\bigr)^2 < 1$, so less than one unit of area is available against the $y$-axis. But $\int_0^2 f(x) \,dx = \frac43$, so for $b = 2$ there is no $d$.
 \end{remark}
 
 \end{document}
